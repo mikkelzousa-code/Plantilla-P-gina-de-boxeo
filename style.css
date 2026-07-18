@@ -1,0 +1,251 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL (Gimnasio & Crossfit)
+   ========================================================================== */
+:root {
+    /* Paleta de Colores - Fitness Extremo (Fondo asfalto y Naranja Adrenalina) */
+    --primary-color: #ff4a00;       /* Naranja fuego / Neón */
+    --primary-hover: #dd3b00;
+    --secondary-color: #111111;     /* Negro asfalto */
+    --background-color: #080808;    /* Carbón ultra oscuro */
+    --card-background: #121212;     /* Gris hierro */
+    --text-main: #f5f5f5;           
+    --text-muted: #a0a0a0;          
+    
+    /* Tipografía */
+    --font-family: 'Impact', 'Arial Black', sans-serif; /* Tipografía pesada e imponente */
+    --font-sans: 'Segoe UI', system-ui, sans-serif;     /* Tipografía secundaria para lectura */
+    
+    /* Espaciados y Bordes */
+    --container-width: 1100px;
+    --border-radius: 4px;            /* Bordes rectos y agresivos */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset Básico */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Contenedor Global */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   2. COMPONENTES COMUNES (Botones)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.2rem;
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 74, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: skewX(-6deg); /* Efecto dinámico de velocidad */
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #ffffff;
+    color: #000000;
+    transform: skewX(-6deg);
+}
+
+/* ==========================================================================
+   3. CABECERA (Header y Navegación)
+   ========================================================================== */
+.main-header {
+    background-color: var(--secondary-color);
+    border-bottom: 3px solid var(--primary-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-family: var(--font-family);
+    font-size: 1.8rem;
+    text-decoration: none;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo strong {
+    color: var(--primary-color);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    font-family: var(--font-family);
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.btn-nav {
+    background-color: var(--primary-color);
+    color: #ffffff !important;
+    padding: 0.5rem 1.2rem;
+}
+
+/* Menú Móvil */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .main-navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-color);
+        padding: 1.5rem 0;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    .main-navigation.active {
+        display: block;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   4. SECCIÓN HERO (Fuerza Visual)
+   ========================================================================== */
+.hero-section {
+    padding: 10rem 0;
+    text-align: center;
+    background: linear-gradient(rgba(8, 8, 8, 0.85), rgba(8, 8, 8, 0.95)),
+                radial-gradient(circle, rgba(255, 74, 0, 0.1) 0%, transparent 80%);
+}
+
+.hero-title {
+    font-family: var(--font-family);
+    font-size: 4.5rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 3rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* ==========================================================================
+   5. PIE DE PÁGINA (Footer)
+   ========================================================================== */
+.main-footer {
+    background-color: #050505;
+    border-top: 3px solid var(--primary-color);
+    color: var(--text-muted);
+    padding: 2.5rem 0;
+    text-align: center;
+    font-family: var(--font-family);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
